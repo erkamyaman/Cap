@@ -1,0 +1,32 @@
+{
+  "dir": "rust/app-cases",
+  "run": [
+    "python3",
+    "probe.py",
+    "before"
+  ],
+  "cases": 12,
+  "examples": 0,
+  "inputs": 12,
+  "traps": 0,
+  "noisy": [],
+  "noise": [],
+  "unstable": [],
+  "timed_out": [],
+  "recorded": [
+    "idle-1",
+    "idle-2",
+    "idle-3",
+    "idle-4",
+    "mix-1",
+    "mix-2",
+    "mix-3",
+    "mix-4",
+    "move-1",
+    "move-2",
+    "move-3",
+    "move-4"
+  ],
+  "stale": [],
+  "kept": []
+}

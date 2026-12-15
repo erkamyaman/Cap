@@ -1,0 +1,60 @@
+{
+  "build": [
+    "python3",
+    "probe.py",
+    "negative"
+  ],
+  "passed": 0,
+  "total": 1,
+  "skipped": 0,
+  "failures": [
+    {
+      "case": "short-mic-1-mic",
+      "args": [
+        "short-mic-1-mic"
+      ],
+      "problems": [
+        {
+          "field": "stdout",
+          "detail": "  {\n    \"channels\": 2,\n    \"frames\": 576000,\n-   \"pcm_sha256\": \"4da8db942742b9a57e41f6deea7df400659d004b89c5b20ce91f4ef830c61157\",\n+   \"pcm_sha256\": \"757c4b5e1949881bc00a8c0e568223383980efef4dbd5bf30200840570c8cfbf\",\n    \"rate\": 48000,\n    \"width\": 3\n  }\n",
+          "at": {
+            "channel": "stdout",
+            "path": "$.pcm_sha256",
+            "kind": "value",
+            "line": 1,
+            "column": 1,
+            "offset": {
+              "char": 0,
+              "byte": 0
+            },
+            "expected_type": "string",
+            "actual_type": "string",
+            "expected_len": 64,
+            "actual_len": 64,
+            "context": {
+              "expected": "⟨4⟩da8db942742b9a57…",
+              "actual": "⟨7⟩57c4b5e1949881bc…"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "kind": "cases",
+    "selected": 1,
+    "available": 72
+  },
+  "fallback": null,
+  "report": "measured/ra/rust/app-cases/replay-report.md",
+  "groups": [
+    {
+      "id": "81cf8c1d",
+      "channel": "stdout",
+      "path": "$.pcm_sha256",
+      "kind": "value",
+      "cases": 1,
+      "example": "short-mic-1-mic"
+    }
+  ]
+}

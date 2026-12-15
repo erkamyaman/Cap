@@ -1,0 +1,60 @@
+{
+  "build": [
+    "python3",
+    "probe.py",
+    "negative"
+  ],
+  "passed": 0,
+  "total": 1,
+  "skipped": 0,
+  "failures": [
+    {
+      "case": "dense-c1-1",
+      "args": [
+        "dense-c1-1"
+      ],
+      "problems": [
+        {
+          "field": "stdout",
+          "detail": "  ⋮\n      \"start_time\": \"0.000000\"\n    },\n    \"pcm_frames\": 480000,\n-   \"pcm_sha256\": \"95394927c32cb9e86a0f7ac5f5bf15b55743ebcadce8330c7ac38ceedab3acc7\",\n+   \"pcm_sha256\": \"cfd216fa2ff53f93925aba41c65c8c65318aab46269efb81d9b6a8941096ac68\",\n    \"streams\": [\n      {\n        \"avg_frame_rate\": \"30/1\",\n  ⋮\n",
+          "at": {
+            "channel": "stdout",
+            "path": "$.pcm_sha256",
+            "kind": "value",
+            "line": 1,
+            "column": 1,
+            "offset": {
+              "char": 0,
+              "byte": 0
+            },
+            "expected_type": "string",
+            "actual_type": "string",
+            "expected_len": 64,
+            "actual_len": 64,
+            "context": {
+              "expected": "⟨9⟩5394927c32cb9e86…",
+              "actual": "⟨c⟩fd216fa2ff53f939…"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "kind": "cases",
+    "selected": 1,
+    "available": 48
+  },
+  "fallback": null,
+  "report": "rust/app-cases/replay-report.md",
+  "groups": [
+    {
+      "id": "81cf8c1d",
+      "channel": "stdout",
+      "path": "$.pcm_sha256",
+      "kind": "value",
+      "cases": 1,
+      "example": "dense-c1-1"
+    }
+  ]
+}

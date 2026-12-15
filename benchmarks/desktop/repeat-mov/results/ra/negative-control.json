@@ -1,0 +1,60 @@
+{
+  "build": [
+    "python3",
+    "probe.py",
+    "negative"
+  ],
+  "passed": 0,
+  "total": 1,
+  "skipped": 0,
+  "failures": [
+    {
+      "case": "idle-1",
+      "args": [
+        "idle-1"
+      ],
+      "problems": [
+        {
+          "field": "stdout",
+          "detail": "- {\"alpha_sha256\": \"46c64bd849fa61683f1c6fec10f95519803da44391d24e0024e4e4019871d81f\", \"file_sha256\": \"5c8354fc9077bedfc0ec85860a9f3d14a7ea4e611cb85aa13d9afdc99e5651d6\", \"stream\": {\"codec_name\": \"prores\", \"disposition\": {\"attached_pic\": 0, \"captions\": 0, \"clean_effects\": 0, \"comment\": 0, \"default\": 1, \"dependent\": 0, \"descriptions\": 0, \"dub\": 0, \"forced\": 0, \"hearing_impaired\": 0, \"karaoke\": 0, \"lyrics\": 0, \"metadata\": 0, \"multilayer\": 0, \"non_diegetic\": 0, \"original\": 0, \"still_image\": 0, \"timed_thumbnails\": 0, \"visual_impaired\": 0}, \"duration\": \"4.000000\", \"height\": 1080, \"nb_frames\": \"120\", \"pix_fmt\": \"yuva444p12le\", \"tags\": {\"handler_name\": \"VideoHandler\", \"vendor_id\": \"FFMP\"}, \"time_base\": \"1/1000000\", \"width\": 1920}, \"timing_sha256\": \"ca0c3df9563fc97c7f76b8c131dbb1335c71ce31a6e957628c0bd2c400557303\"}\n+ {\"alpha_sha256\": \"85281c1a80dafbdeff2ffe9a500cb9bc45296270dd5164c3946229f95feab4a5\", \"file_sha256\": \"5c8354fc9077bedfc0ec85860a9f3d14a7ea4e611cb85aa13d9afdc99e5651d6\", \"stream\": {\"codec_name\": \"prores\", \"disposition\": {\"attached_pic\": 0, \"captions\": 0, \"clean_effects\": 0, \"comment\": 0, \"default\": 1, \"dependent\": 0, \"descriptions\": 0, \"dub\": 0, \"forced\": 0, \"hearing_impaired\": 0, \"karaoke\": 0, \"lyrics\": 0, \"metadata\": 0, \"multilayer\": 0, \"non_diegetic\": 0, \"original\": 0, \"still_image\": 0, \"timed_thumbnails\": 0, \"visual_impaired\": 0}, \"duration\": \"4.000000\", \"height\": 1080, \"nb_frames\": \"120\", \"pix_fmt\": \"yuva444p12le\", \"tags\": {\"handler_name\": \"VideoHandler\", \"vendor_id\": \"FFMP\"}, \"time_base\": \"1/1000000\", \"width\": 1920}, \"timing_sha256\": \"ca0c3df9563fc97c7f76b8c131dbb1335c71ce31a6e957628c0bd2c400557303\"}\n",
+          "at": {
+            "channel": "stdout",
+            "path": "$.alpha_sha256",
+            "kind": "value",
+            "line": 1,
+            "column": 1,
+            "offset": {
+              "char": 0,
+              "byte": 0
+            },
+            "expected_type": "string",
+            "actual_type": "string",
+            "expected_len": 64,
+            "actual_len": 64,
+            "context": {
+              "expected": "⟨4⟩6c64bd849fa61683…",
+              "actual": "⟨8⟩5281c1a80dafbdef…"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "kind": "cases",
+    "selected": 1,
+    "available": 12
+  },
+  "fallback": null,
+  "report": "rust/app-cases/replay-report.md",
+  "groups": [
+    {
+      "id": "9d1684cf",
+      "channel": "stdout",
+      "path": "$.alpha_sha256",
+      "kind": "value",
+      "cases": 1,
+      "example": "idle-1"
+    }
+  ]
+}

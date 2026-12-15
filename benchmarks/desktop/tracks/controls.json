@@ -1,0 +1,34 @@
+{
+  "video": {
+    "screen": {
+      "screen": "df3662349ad0eed73c67754da97ef6e58a1d6d1be70f45cef1e31229e9a420da",
+      "steps": 360
+    },
+    "screen,mic": {
+      "screen": "df3662349ad0eed73c67754da97ef6e58a1d6d1be70f45cef1e31229e9a420da",
+      "steps": 720,
+      "Microphone.wav": "3f13cb5723b3ce4c4d729d8ca0b6f651939d00485f4c8d6cfa0f025dcac45c33"
+    },
+    "screen,system": {
+      "screen": "df3662349ad0eed73c67754da97ef6e58a1d6d1be70f45cef1e31229e9a420da",
+      "steps": 720,
+      "System audio.wav": "20703d538fdc087e92bde06e9ffe875ab730b357393cacff3927a51b77edd330"
+    },
+    "screen,mic,system": {
+      "screen": "df3662349ad0eed73c67754da97ef6e58a1d6d1be70f45cef1e31229e9a420da",
+      "steps": 1080,
+      "Microphone.wav": "3f13cb5723b3ce4c4d729d8ca0b6f651939d00485f4c8d6cfa0f025dcac45c33",
+      "System audio.wav": "20703d538fdc087e92bde06e9ffe875ab730b357393cacff3927a51b77edd330"
+    }
+  },
+  "cancel": {
+    "mic-before": 15,
+    "mic-after": 15,
+    "system-before": 23,
+    "system-after": 23,
+    "mic,system-before": 400,
+    "mic,system-after": 400,
+    "screen,mic-before": 370,
+    "screen,mic-after": 370
+  }
+}

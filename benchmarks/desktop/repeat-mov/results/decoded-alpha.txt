@@ -1,0 +1,6 @@
+measured/idle-1-after.mov 1920 1080 yuva444p12le 120
+frames 120 distinct alpha 1 repeated alpha 119 empty 0 max visible 1576
+measured/mix-1-after.mov 1920 1080 yuva444p12le 120
+frames 120 distinct alpha 40 repeated alpha 79 empty 17 max visible 1632
+measured/move-1-after.mov 1920 1080 yuva444p12le 120
+frames 120 distinct alpha 120 repeated alpha 0 empty 0 max visible 1643

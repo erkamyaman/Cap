@@ -1,0 +1,60 @@
+{
+  "build": [
+    "python3",
+    "probe.py",
+    "overlay"
+  ],
+  "passed": 0,
+  "total": 1,
+  "skipped": 0,
+  "failures": [
+    {
+      "case": "dense-c2-1",
+      "args": [
+        "dense-c2-1"
+      ],
+      "problems": [
+        {
+          "field": "stdout",
+          "detail": "  ⋮\n        \"time_base\": \"1/48000\"\n      }\n    ],\n-   \"video_payload_sha256\": \"0b9b902a2ddf9e4889515eb26017a85acc9be69a28ca5dc0074372c37710e994\"\n+   \"video_payload_sha256\": \"1257ab01486a1f02d45e9ec6197e73a8e345970dd9fe18adadaac2f6c7610b1c\"\n  }\n",
+          "at": {
+            "channel": "stdout",
+            "path": "$.video_payload_sha256",
+            "kind": "value",
+            "line": 1,
+            "column": 1,
+            "offset": {
+              "char": 0,
+              "byte": 0
+            },
+            "expected_type": "string",
+            "actual_type": "string",
+            "expected_len": 64,
+            "actual_len": 64,
+            "context": {
+              "expected": "⟨0⟩b9b902a2ddf9e488…",
+              "actual": "⟨1⟩257ab01486a1f02d…"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "kind": "cases",
+    "selected": 1,
+    "available": 48
+  },
+  "fallback": null,
+  "report": "rust/app-cases/replay-report.md",
+  "groups": [
+    {
+      "id": "6f195489",
+      "channel": "stdout",
+      "path": "$.video_payload_sha256",
+      "kind": "value",
+      "cases": 1,
+      "example": "dense-c2-1"
+    }
+  ]
+}

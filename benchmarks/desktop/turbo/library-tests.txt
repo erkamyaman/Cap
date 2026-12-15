@@ -1,0 +1,161 @@
+
+running 108 tests
+test audio::tests::estimates_match_the_constant_rates ... ok
+test audio::tests::formats_round_trip_their_extensions ... ok
+test audio::tests::both_formats_are_available_in_the_bundled_ffmpeg ... ok
+test audio::tests::pcm16_clamps_and_rounds ... ok
+test audio::tests::mp3_sink_writes_the_requested_length ... ok
+[libx264 @ 0x7bfacc4a80] VBV maxrate specified, but no bufsize, ignored
+[libx264 @ 0x7bfacc4a80] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x7bfacc4a80] profile Constrained Baseline, level 4.1, 4:2:0, 8-bit
+test audio::tests::wav_writer_produces_a_16_bit_file_ffmpeg_reads ... ok
+[libx264 @ 0x7bfacc4a80] frame I:1     Avg QP: 6.00  size:  7224
+[libx264 @ 0x7bfacc4a80] frame P:1     Avg QP: 5.00  size:   128
+[libx264 @ 0x7bfacc4a80] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x7bfacc4a80] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:100.0%
+[libx264 @ 0x7bfacc4a80] final ratefactor: 4.58
+[libx264 @ 0x7bfacc4a80] coded y,uvDC,uvAC intra: 0.0% 0.0% 0.0% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x7bfacc4a80] i16 v,h,dc,p: 85%  0% 15%  0%
+[libx264 @ 0x7bfacc4a80] i8c dc,h,v,p: 100%  0%  0%  0%
+[libx264 @ 0x7bfacc4a80] kb/s:882.24
+test audio_project::tests::a_folder_someone_else_holds_is_never_touched ... ok
+test audio_project::tests::a_blank_project_opens_on_a_moving_background_with_a_short_clip ... ok
+[libx264 @ 0x7bfacc4700] VBV maxrate specified, but no bufsize, ignored
+[libx264 @ 0x7bfacc4700] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x7bfacc4700] profile Constrained Baseline, level 4.1, 4:2:0, 8-bit
+[libx264 @ 0x7bfacc4700] frame I:1     Avg QP: 6.00  size:  7224
+[libx264 @ 0x7bfacc4700] frame P:1     Avg QP: 5.00  size:   128
+[libx264 @ 0x7bfacc4700] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x7bfacc4700] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:100.0%
+[libx264 @ 0x7bfacc4700] final ratefactor: 4.58
+[libx264 @ 0x7bfacc4700] coded y,uvDC,uvAC intra: 0.0% 0.0% 0.0% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x7bfacc4700] i16 v,h,dc,p: 85%  0% 15%  0%
+[libx264 @ 0x7bfacc4700] i8c dc,h,v,p: 100%  0%  0%  0%
+[libx264 @ 0x7bfacc4700] kb/s:882.24
+[libx264 @ 0x7bfacc4000] VBV maxrate specified, but no bufsize, ignored
+[libx264 @ 0x7bfacc4000] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x7bfacc4000] profile Constrained Baseline, level 4.1, 4:2:0, 8-bit
+[libx264 @ 0x7bfacc4000] frame I:1     Avg QP: 6.00  size:  7224
+[libx264 @ 0x7bfacc4000] frame P:1     Avg QP: 5.00  size:   128
+[libx264 @ 0x7bfacc4000] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x7bfacc4000] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:100.0%
+[libx264 @ 0x7bfacc4000] final ratefactor: 4.58
+[libx264 @ 0x7bfacc4000] coded y,uvDC,uvAC intra: 0.0% 0.0% 0.0% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x7bfacc4000] i16 v,h,dc,p: 85%  0% 15%  0%
+[libx264 @ 0x7bfacc4000] i8c dc,h,v,p: 100%  0%  0%  0%
+[libx264 @ 0x7bfacc4000] kb/s:882.24
+test audio_project::tests::a_project_from_audio_has_an_exact_length_placeholder ... ok
+test audio_project::tests::a_project_needs_audio ... ok
+[libx264 @ 0x7bfacc4700] VBV maxrate specified, but no bufsize, ignored
+[libx264 @ 0x7bfacc4700] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x7bfacc4700] profile Constrained Baseline, level 4.1, 4:2:0, 8-bit
+[libx264 @ 0x7bfacc4700] frame I:1     Avg QP: 6.00  size:  7224
+[libx264 @ 0x7bfacc4700] frame P:1     Avg QP: 5.00  size:   128
+[libx264 @ 0x7bfacc4700] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x7bfacc4700] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:100.0%
+[libx264 @ 0x7bfacc4700] final ratefactor: 4.58
+[libx264 @ 0x7bfacc4700] coded y,uvDC,uvAC intra: 0.0% 0.0% 0.0% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x7bfacc4700] i16 v,h,dc,p: 85%  0% 15%  0%
+[libx264 @ 0x7bfacc4700] i8c dc,h,v,p: 100%  0%  0%  0%
+[libx264 @ 0x7bfacc4700] kb/s:882.24
+test audio_project::tests::a_saved_voiceover_alone_exports_at_its_timeline_position_past_the_video ... ok
+test audio_project::tests::an_unreadable_file_leaves_nothing_behind ... ok
+test cancellation_tests::dropped_builder_aborts_preparation_without_user_cancellation ... ok
+test cancellation_tests::new_gif_destinations_are_staged_beside_the_output ... ok
+test cancellation_tests::pipeline_stop_does_not_change_user_cancellation ... ok
+test cancellation_tests::preparation_error_or_panic_is_returned_after_successful_segment_setup ... ok
+test cancellation_tests::prepared_destination_is_removed_when_preparation_is_dropped ... ok
+test cancellation_tests::reserved_output_never_recreates_a_missing_file_or_opens_a_directory ... ok
+test cancellation_tests::reserved_outputs_skip_staging_and_preserve_streaming_eligibility ... ok
+test cancellation_tests::segment_failure_aborts_and_joins_preparation_before_returning ... ok
+test cancellation_tests::unavailable_streaming_destination_falls_back_without_creating_directories ... ok
+test cancellation_tests::user_cancellation_does_not_change_pipeline_abort ... ok
+test clip_offset_tests::a_project_without_clip_offsets_gets_the_editors ... ok
+test clip_offset_tests::current_projects_are_not_moved_again ... ok
+test clip_offset_tests::saved_auto_offsets_of_a_late_mic_are_recomputed ... ok
+test clip_offset_tests::saved_auto_offsets_of_a_normal_recording_are_kept ... ok
+test clip_offset_tests::saved_clip_offsets_are_kept ... ok
+test clip_offset_tests::user_offsets_of_a_late_mic_keep_their_sync ... ok
+test cursor_only_tests::cursor_only_keeps_the_full_duration_of_removed_overlays ... ok
+test cursor_only_tests::cursor_only_preserves_layout_and_recording_time_without_title_pixels ... ok
+test cursor_only_tests::cursor_only_preserves_style_geometry_without_image_or_background_pixels ... ok
+test estimates::tests::a_pass_that_covers_the_whole_export_reports_measured_totals ... ok
+test estimates::tests::a_sampled_pass_extrapolates_time_per_window_and_size_from_packets ... ok
+test estimates::tests::cancellation_keeps_temporary_files_alive_until_the_encoder_stops ... ok
+test estimates::tests::marker_edits_keep_the_cached_estimate_and_other_edits_do_not ... ok
+test estimates::tests::sample_plans_span_a_gop_for_x264_and_stay_short_for_hardware_encoders ... ok
+test estimates::tests::samples_cover_the_timeline_without_overlapping_or_crossing_the_end ... ok
+test estimates::tests::screen_enhancement_changes_the_cached_estimate ... ok
+test estimates::tests::size_model_treats_a_lone_scene_cut_as_the_configured_gop ... ok
+test estimates::tests::size_model_uses_the_measured_short_cadence_and_skips_the_fat_first_gop ... ok
+test estimates::tests::steady_timing_skips_the_channel_burst_and_the_flush_but_keeps_stalls ... ok
+test estimates::tests::window_runs_follow_encode_order_and_stop_at_an_incomplete_window ... ok
+test forward_read_tests::forward_reads_require_advancing_segments_without_transitions ... ok
+test mp4::tests::audio_frame_budget_is_monotonic_and_contiguous ... ok
+test mp4::tests::audio_samples_match_duration_across_fps ... ok
+test mp4::tests::detached_and_active_source_errors_keep_original_order ... ok
+test mp4::tests::fill_nv12_frame_preserves_data_layout ... ok
+test mp4::tests::hardware_encoder_errors_restart_on_software ... ok
+test mp4::tests::nv12_export_frame_dimensions_match ... ok
+test mp4::tests::nv12_from_rendered_frame_passthrough_for_nv12_format ... ok
+test mp4::tests::pipeline_interruption_preserves_the_peer_failure ... ok
+test mp4::tests::replaced_temporary_output_cannot_change_another_files_permissions ... ok
+test mp4::tests::reserved_name_fallback_publishes_without_replacing_or_leaking ... ok
+test mp4::tests::rgba_into_rgb_matches_dropping_alpha ... ok
+test mp4::tests::silent_audio_frame_matches_renderer_format ... ok
+test mp4::tests::software_encoder_errors_do_not_restart ... ok
+test mp4::tests::staged_export_keeps_the_previous_file_until_publish ... ok
+test mp4::tests::staged_export_preserves_macos_acl_and_file_tags ... ok
+test mp4::tests::staged_export_refuses_to_strip_special_permissions ... ok
+test mp4::tests::staged_export_rejects_a_changed_destination ... ok
+test mp4::tests::temporary_output_is_removed_on_failure_and_never_overwrites ... ok
+test audio_project::tests::a_project_from_audio_exports_mp3_and_wav_of_the_same_length ... ok
+test mp4::tests::temporary_output_preserves_default_creation_permissions ... ok
+test mp4::tests::validation_failure_before_render_poll_skips_producer ... ok
+test mp4::tests::validation_failure_releases_pending_producer_receiver_and_temp_owners ... ok
+test mp4::tests::validator_join_error_notifies_and_aborts ... ok
+test mp4::turbo::tests::chunks_share_event_snapshots_in_recording_order ... ok
+test mp4::turbo::tests::constant_quality_follows_the_presets ... ok
+test mp4::turbo::tests::parameter_sets_compare_sps_and_pps_only ... ok
+test mp4::turbo::tests::plans_cover_every_frame_in_order ... ok
+test mp4::turbo::tests::preroll_covers_mask_smoothing_without_reaching_before_the_timeline ... ok
+test mp4::turbo::tests::short_exports_stay_in_one_chunk_unless_asked ... ok
+test preview::subtitle_preview_tests::current_config_export_preview_preserves_cursor_only_override ... ok
+test preview::subtitle_preview_tests::immediate_export_preview_keeps_enabled_captions_regardless_of_legacy_export_toggle ... ok
+test preview::tests::flat_samples_jpeg_matches_legacy_bytes ... ok
+test preview::tests::gif_preview_keeps_the_frame_size_and_uses_a_gif_palette ... ok
+test preview::tests::gif_preview_rejects_a_frame_that_does_not_match_its_layout ... ok
+test preview::tests::rejects_overlapping_rows_and_short_buffers ... ok
+test preview::tests::sparse_frame_windows_preserve_exactly_the_requested_indices ... ok
+test preview::video_only_preview_tests::exact_previews_distinguish_samples_that_round_to_the_same_frame ... ignored, requires ffmpeg and a wgpu adapter
+test preview::video_only_preview_tests::exact_previews_hide_a_delayed_camera_across_cuts ... ignored, requires ffmpeg and a wgpu adapter
+test preview::video_only_preview_tests::exact_previews_never_cross_a_cut_to_recover_a_broken_keyframe ... ignored, requires ffmpeg and a wgpu adapter
+test preview::video_only_preview_tests::exact_previews_stop_before_a_damaged_keyframe_outside_the_cut ... ignored, requires ffmpeg and a wgpu adapter
+test preview::video_only_preview_tests::isolated_export_frame_uses_the_edited_timeline ... ignored, requires ffmpeg and a wgpu adapter
+test preview::video_only_preview_tests::preview_does_not_decode_unused_corrupt_audio ... ignored, requires ffmpeg, ffprobe and a wgpu adapter
+test preview::video_only_preview_tests::video_only_previews_match_eager_jpeg_and_metadata ... ignored, requires ffmpeg and a wgpu adapter
+test still::tests::a_frame_shorter_than_its_layout_is_refused ... ok
+test still::tests::a_playhead_time_maps_to_the_export_frame_it_shows ... ok
+test still::tests::row_padding_is_dropped_and_pixels_are_kept_exactly ... ok
+test subtitle_export_tests::subtitle_export_builder_preserves_caption_visibility_for_disk_and_explicit_configs ... ok
+test subtitle_export_tests::subtitle_export_includes_legacy_captions_without_an_export_setting ... ok
+test subtitle_export_tests::subtitle_export_keeps_missing_captions_missing ... ok
+test subtitle_export_tests::subtitle_export_never_reintroduces_cursor_only_captions ... ok
+test tracks::tests::audio_tracks_have_exactly_the_samples_of_the_video_frames ... ok
+test tracks::tests::frames_follow_cuts_clip_order_and_speed ... ok
+test tracks::tests::fullscreen_text_holds_freeze_the_source_and_lengthen_the_tracks ... ok
+test tracks::tests::missing_frames_fail_instead_of_exporting_a_blank_track ... ok
+test tracks::tests::pcm24_clamps_and_survives_bad_samples ... ok
+test tracks::tests::progress_counts_one_video_pass_and_each_audio_track ... ok
+test tracks::tests::publishing_replaces_every_track_or_none ... ok
+test tracks::tests::slugs_round_trip_and_accept_short_names ... ok
+test tracks::tests::staged_files_are_removed_unless_kept ... ok
+test tracks::tests::track_audio_keeps_clip_edits_but_ignores_mute_and_track_levels ... ok
+test tracks::tests::tracks_come_out_in_bt709_whatever_the_source_matrix ... ok
+test tracks::tests::transitions_read_the_incoming_clip_and_shorten_the_tracks ... ok
+test tracks::tests::wav_files_are_sized_on_finish ... ok
+test tracks::tests::wav_header_describes_48k_stereo_24_bit ... ok
+test mp4::tests::temporary_output_persists_onto_exfat_without_replacing ... ok
+
+test result: ok. 101 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 1.97s
+

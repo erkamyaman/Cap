@@ -1,0 +1,2 @@
+test result: ok. 336 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 22.52s
+test result: ok. 100 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 1.68s

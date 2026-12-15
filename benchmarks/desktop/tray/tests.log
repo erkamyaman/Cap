@@ -1,0 +1,11 @@
+   Compiling tray-probe v0.1.0 (./harness)
+    Finished `release` profile [optimized] target(s) in 5.71s
+     Running unittests src/main.rs (./target/release/build/tray-probe/8eb21836363bc9fc/out/tray_probe-8eb21836363bc9fc)
+
+running 3 tests
+test cap::screenshots::tests::recent_icons_keep_transparency_and_refresh_same_size_edits ... ok
+test cap::screenshots::tests::recent_icons_follow_visible_history_only ... ok
+test cap::screenshots::tests::large_recent_icons_decode_without_hashing ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

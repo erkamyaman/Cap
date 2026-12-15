@@ -1,0 +1,10 @@
+case,pairs,median_before_ms,median_after_ms,reduction_pct,min_paired_change_ms,max_paired_change_ms,candidate_faster_pairs
+window_one_new,8,48.0705,14.3243,70.2,-34.7488,-31.0279,8
+window_unchanged,8,47.7419,2.2707,95.24,-67.5424,-45.1132,8
+window_cold,8,47.6413,49.8489,-4.63,1.7384,2.5455,0
+noise_one_new,8,55.6392,186.7595,-235.66,130.2682,131.5606,0
+noise_unchanged,8,55.4093,174.2334,-214.45,114.0148,123.7704,0
+noise_cold,8,54.5408,218.1461,-299.97,162.4219,166.6933,0
+opaque_one_new,8,2.2281,2.2653,-1.67,-0.0163,0.1334,2
+opaque_unchanged,8,2.2715,2.2305,1.8,-0.6847,0.0467,6
+opaque_cold,8,2.2568,2.2362,0.91,-0.1098,0.0725,4

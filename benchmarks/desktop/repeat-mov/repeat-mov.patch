@@ -1,0 +1,211 @@
+diff --git a/crates/enc-ffmpeg/src/video/prores.rs b/crates/enc-ffmpeg/src/video/prores.rs
+--- a/crates/enc-ffmpeg/src/video/prores.rs
++++ b/crates/enc-ffmpeg/src/video/prores.rs
+@@ -227,6 +227,23 @@
+         result
+     }
+ 
++    pub(crate) fn try_repeat_frame(
++        &mut self,
++        timestamp: Duration,
++        output: &mut format::context::Output,
++    ) -> Result<bool, QueueFrameError> {
++        // queue_frame returns the newest conversion to the end of the pool.
++        // FFmpeg may still hold its pixels. Only the local frame's PTS changes.
++        let Some(previous) = self.converted_frames.last_mut() else {
++            return Ok(false);
++        };
++        self.base.update_pts(previous, timestamp, &mut self.encoder);
++        self.base
++            .send_frame(previous, output, &mut self.encoder)
++            .map_err(QueueFrameError::Encode)?;
++        Ok(true)
++    }
++
+     pub fn flush(&mut self, output: &mut format::context::Output) -> Result<(), ffmpeg::Error> {
+         self.base.process_eof(output, &mut self.encoder)
+     }
+diff --git a/crates/enc-ffmpeg/src/mux/mov.rs b/crates/enc-ffmpeg/src/mux/mov.rs
+--- a/crates/enc-ffmpeg/src/mux/mov.rs
++++ b/crates/enc-ffmpeg/src/mux/mov.rs
+@@ -69,6 +69,16 @@
+         }
+ 
+         self.video.queue_frame(frame, timestamp, &mut self.output)
++    }
++
++    pub fn try_repeat_video_frame(
++        &mut self,
++        timestamp: Duration,
++    ) -> Result<bool, crate::video::prores::QueueFrameError> {
++        if self.is_finished || timestamp == Duration::MAX {
++            return Ok(false);
++        }
++        self.video.try_repeat_frame(timestamp, &mut self.output)
+     }
+ 
+     pub fn finish(&mut self) -> Result<(), FinishError> {
+@@ -148,6 +158,42 @@
+     }
+ 
+     #[test]
++    fn repeated_conversions_keep_every_packet_and_timestamp() {
++        ffmpeg::init().unwrap();
++        let dir = tempfile::tempdir().unwrap();
++        let encode = |reuse: bool| {
++            let path = dir.path().join(format!("frames-{reuse}.mov"));
++            let info = VideoInfo::from_raw(RawVideoFormat::Rgba, WIDTH, HEIGHT, 30);
++            let mut mov = MOVFile::init(path.clone(), |output| {
++                ProResEncoder::builder(info).build(output)
++            })
++            .unwrap();
++            assert!(!mov.try_repeat_video_frame(Duration::ZERO).unwrap());
++            let mut frame = frame::Video::new(format::Pixel::RGBA, WIDTH, HEIGHT);
++            for i in 0..48 {
++                let time = Duration::from_secs_f64(i as f64 / 30.0);
++                if reuse && i % 12 != 0 {
++                    assert!(mov.try_repeat_video_frame(time).unwrap());
++                } else {
++                    frame.data_mut(0).fill(shade(i / 12));
++                    mov.queue_video_frame(&mut frame, time).unwrap();
++                }
++            }
++            mov.finish().unwrap();
++            assert!(!mov.try_repeat_video_frame(Duration::ZERO).unwrap());
++            drop(mov);
++            let mut input = format::input(&path).unwrap();
++            input
++                .packets()
++                .map(|(_, p)| (p.pts(), p.dts(), p.duration(), p.data().unwrap().to_vec()))
++                .collect::<Vec<_>>()
++        };
++        let expected = encode(false);
++        assert_eq!(expected.len(), 48);
++        assert_eq!(expected, encode(true));
++    }
++
++    #[test]
+     fn every_queued_frame_is_encoded_with_its_own_pixels() {
+         ffmpeg::init().unwrap();
+         let dir = tempfile::tempdir().unwrap();
+diff --git a/crates/export/src/mov.rs b/crates/export/src/mov.rs
+--- a/crates/export/src/mov.rs
++++ b/crates/export/src/mov.rs
+@@ -116,8 +116,12 @@
+                     return Err(ExportError::Other("Export cancelled".to_string()));
+                 }
+ 
+-                fill_rgba_frame(&mut reusable_frame, &frame)
+-                    .map_err(|e| ExportError::Other(format!("Failed to prepare frame: {e}")))?;
++                let changed = update_rgba_frame(
++                    &mut reusable_frame,
++                    &frame,
++                    self.cursor_only && frame_count > 0,
++                )
++                .map_err(|e| ExportError::Other(format!("Failed to prepare frame: {e}")))?;
+                 let encoded_frame = if sample_timing.is_some() {
+                     frame_count
+                 } else {
+@@ -125,9 +129,17 @@
+                 };
+                 let timestamp = Duration::from_secs_f64(encoded_frame as f64 / fps as f64);
+ 
+-                mov_encoder
+-                    .queue_video_frame(&mut reusable_frame, timestamp)
+-                    .map_err(|e| ExportError::Other(format!("Failed to encode MOV frame: {e}")))?;
++                let encode_error =
++                    |e| ExportError::Other(format!("Failed to encode MOV frame: {e}"));
++                if changed
++                    || !mov_encoder
++                        .try_repeat_video_frame(timestamp)
++                        .map_err(encode_error)?
++                {
++                    mov_encoder
++                        .queue_video_frame(&mut reusable_frame, timestamp)
++                        .map_err(encode_error)?;
++                }
+ 
+                 if sample_timing
+                     .as_ref()
+@@ -183,27 +195,65 @@
+     }
+ }
+ 
+-fn fill_rgba_frame(
++fn update_rgba_frame(
+     ffmpeg_frame: &mut ffmpeg::frame::Video,
+     frame: &RenderedFrame,
+-) -> Result<(), String> {
++    compare_previous: bool,
++) -> Result<bool, String> {
+     let dst_stride = ffmpeg_frame.stride(0);
+     let src_stride = frame.padded_bytes_per_row as usize;
+-    let row_bytes = (frame.width * 4) as usize;
+-
++    let row_bytes = frame.width as usize * 4;
++    if frame.width != ffmpeg_frame.width()
++        || frame.height != ffmpeg_frame.height()
++        || src_stride < row_bytes
++        || dst_stride < row_bytes
++    {
++        return Err("Frame buffer dimensions do not match".into());
++    }
++    let mut changed = !compare_previous;
+     for row in 0..frame.height as usize {
+         let src_start = row * src_stride;
+         let dst_start = row * dst_stride;
+-
+-        if src_start + row_bytes > frame.data.len()
+-            || dst_start + row_bytes > ffmpeg_frame.data_mut(0).len()
+-        {
+-            return Err("Frame buffer bounds exceeded".to_string());
++        let src = frame
++            .data
++            .get(src_start..src_start + row_bytes)
++            .ok_or("Frame buffer bounds exceeded")?;
++        let dst = ffmpeg_frame
++            .data_mut(0)
++            .get_mut(dst_start..dst_start + row_bytes)
++            .ok_or("Frame buffer bounds exceeded")?;
++        if changed || src != dst {
++            dst.copy_from_slice(src);
++            changed = true;
+         }
+-
+-        ffmpeg_frame.data_mut(0)[dst_start..dst_start + row_bytes]
+-            .copy_from_slice(&frame.data[src_start..src_start + row_bytes]);
+-    }
+-
+-    Ok(())
+-}
++    }
++    Ok(changed)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::sync::Arc;
++
++    #[test]
++    fn compares_only_visible_rgba_including_alpha() {
++        let mut buffer = ffmpeg::frame::Video::new(ffmpeg::format::Pixel::RGBA, 2, 2);
++        let mut frame = RenderedFrame {
++            width: 2,
++            height: 2,
++            padded_bytes_per_row: 12,
++            data: Arc::new(vec![0; 20]),
++            frame_number: 0,
++            target_time_ns: 0,
++        };
++        assert!(update_rgba_frame(&mut buffer, &frame, false).unwrap());
++        Arc::make_mut(&mut frame.data)[9] = 1;
++        assert!(!update_rgba_frame(&mut buffer, &frame, true).unwrap());
++        Arc::make_mut(&mut frame.data)[19] = 255;
++        assert!(update_rgba_frame(&mut buffer, &frame, true).unwrap());
++        assert_eq!(buffer.data(0)[buffer.stride(0) + 7], 255);
++        assert!(!update_rgba_frame(&mut buffer, &frame, true).unwrap());
++        Arc::make_mut(&mut frame.data).truncate(19);
++        assert!(update_rgba_frame(&mut buffer, &frame, true).is_err());
++    }
++}

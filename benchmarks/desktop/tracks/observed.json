@@ -1,0 +1,48 @@
+[
+  {
+    "tracks": "mic,system",
+    "build": "before",
+    "started": [
+      "s0-mic",
+      "s0-system"
+    ]
+  },
+  {
+    "tracks": "mic,system",
+    "build": "after",
+    "started": [
+      "s0-mic",
+      "s0-system"
+    ]
+  },
+  {
+    "tracks": "mic",
+    "build": "before",
+    "started": [
+      "s0-mic",
+      "s0-system"
+    ]
+  },
+  {
+    "tracks": "mic",
+    "build": "after",
+    "started": [
+      "s0-mic"
+    ]
+  },
+  {
+    "tracks": "system",
+    "build": "before",
+    "started": [
+      "s0-mic",
+      "s0-system"
+    ]
+  },
+  {
+    "tracks": "system",
+    "build": "after",
+    "started": [
+      "s0-system"
+    ]
+  }
+]

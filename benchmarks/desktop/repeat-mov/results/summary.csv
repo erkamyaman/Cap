@@ -1,0 +1,10 @@
+scenario,pairs,metric,before,after,pct_time_saved,faster_pairs
+mix,4,export_secs,1.91045,1.66179,13.02,4
+mix,4,cpu_secs,12.27514,11.71237,4.58,4
+mix,4,wall_secs,1.94078,1.69199,12.82,4
+idle,4,export_secs,1.87619,1.52318,18.82,4
+idle,4,cpu_secs,12.16662,11.39454,6.35,4
+idle,4,wall_secs,1.90754,1.55255,18.61,4
+move,4,export_secs,1.92115,1.95518,-1.77,0
+move,4,cpu_secs,12.16063,12.48904,-2.7,1
+move,4,wall_secs,1.95151,1.98548,-1.74,0

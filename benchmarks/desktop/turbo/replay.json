@@ -1,0 +1,13 @@
+{
+  "build": [
+    "python3",
+    "probe.py",
+    "after"
+  ],
+  "passed": 48,
+  "total": 48,
+  "skipped": 0,
+  "failures": [],
+  "fallback": null,
+  "report": "rust/app-cases/replay-report.md"
+}

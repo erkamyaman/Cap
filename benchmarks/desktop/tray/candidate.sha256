@@ -1,0 +1,4 @@
+3772576d848fcf234d70fec2a7f54fc8b4bacab128e7d53bdd287ad073906da1  apps/desktop-gpui/src/tray.rs
+b2fe7de058a77222d96d1398f4e22013ac9cd353a8362bbd42b622df0086136b  apps/desktop-gpui/src/tray/linux.rs
+61a9fe075bda69174eaa27d9ee6ada8a738fd65006cb6c11b97b88a73a5fb64b  apps/desktop-gpui/src/tray/screenshots.rs
+a68338fa0ddf7a601f53b315a2de1f4990357142c446e0cbf74d1f5712c9ab81  apps/desktop-gpui/src/tray/windows.rs

@@ -1,0 +1,11 @@
+
+running 6 tests
+test mp4::turbo::tests::short_exports_stay_in_one_chunk_unless_asked ... ok
+test mp4::turbo::tests::preroll_covers_mask_smoothing_without_reaching_before_the_timeline ... ok
+test mp4::turbo::tests::plans_cover_every_frame_in_order ... ok
+test mp4::turbo::tests::constant_quality_follows_the_presets ... ok
+test mp4::turbo::tests::parameter_sets_compare_sps_and_pps_only ... ok
+test mp4::turbo::tests::chunks_share_event_snapshots_in_recording_order ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 102 filtered out; finished in 0.11s
+

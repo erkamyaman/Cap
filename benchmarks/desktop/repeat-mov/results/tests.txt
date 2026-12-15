@@ -1,0 +1,5 @@
+test mux::mov::tests::every_queued_frame_is_encoded_with_its_own_pixels ... ok
+test mux::mov::tests::repeated_conversions_keep_every_packet_and_timestamp ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 333 filtered out; finished in 0.01s
+test mov::tests::compares_only_visible_rgba_including_alpha ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 107 filtered out; finished in 0.00s
